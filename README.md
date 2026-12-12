@@ -1,56 +1,37 @@
-# 默写小程序 / Dictation Helper
+# Dictation Helper for macOS (默写小程序)
 
-一个离线、轻量的 macOS 默写工具：粘贴一组中文词语或英文单词，程序逐个朗读，孩子默写完成后按一个键再进入下一个。
+An offline Mac app that reads a pasted Chinese or English word list aloud for spelling and dictation practice. It hides the answers during the session and lets the learner advance, replay, or wait for the timer.
 
-不需要账号、网络连接或 API Key。输入内容只保存在本机。
+[Download for Apple Silicon](https://github.com/hutianyi/mac-dictation-helper/releases/tag/v1.4.1) · [Release history](https://github.com/hutianyi/mac-dictation-helper/releases) · [中文说明](#中文说明) · [MIT License](LICENSE)
 
-## 功能
+## Install and use
 
-- 支持中文词语、英文单词和中英文混合列表。
-- 空格、连续空格、换行、Tab、逗号和分号都会被识别为分隔符。
-- 默写时隐藏答案；按空格朗读下一个，按 `R` 重读当前词语。
-- 每个词语自动朗读两遍，降低首字发音被截断的概率。
-- 每个词语限时30秒；15秒时自动重读并语音提醒，30秒时自动进入下一个。
-- 30秒内可随时按 `R` 重读，但不会重置或延长倒计时。
-- 界面固定使用清晰的浅色外观，不受 macOS 深色模式影响。
-- 可选择随机顺序和朗读速度；结束时会提示“默写结束”。
-- 优先使用 macOS 的高音质中文 `Lili` 和英文 `Ava` 声音；未安装时自动使用该语言可用的系统声音。
+On an **Apple Silicon Mac with macOS 13+**, download `dictation-helper-1.4.1-macOS.zip` from the release, unzip it, and move **默写小程序.app** to **Applications**. See [Build from source](#build-from-source) for a local build on your Mac.
 
-## 使用
+1. Open the app and paste a list such as `苹果 认真 umbrella wonderful`. Whitespace, commas, and semicolons split entries.
+2. Click **开始默写**. The app reads each item twice and hides the written answer.
+3. Press **Space** for the next item or **R** to hear the current one again. At 15 seconds the app repeats the item and announces the remaining time. At 30 seconds it advances automatically. Manual replay leaves the timer running.
 
-1. 双击 `默写小程序.app`。
-2. 粘贴词语列表，例如 `苹果 认真 umbrella wonderful`。
-3. 点击“开始默写”。
-4. 孩子写完一个词后，按空格进入下一个；需要重听时按 `R`。如果没有操作，程序会在30秒后自动进入下一个词。
+You can shuffle the list and adjust speech rate. The interface uses a fixed light appearance. It prefers the **Lili** Chinese and **Ava** English system voices when installed and falls back to available system voices. You can download the enhanced voices in macOS accessibility settings.
 
-输入内容和设置会自动保留在本机。
+## Build from source
 
-## 系统要求
+Use macOS 13+ with Apple Command Line Tools. From the repository folder in Terminal, run:
 
-- macOS 13 或更高版本。
-- 已安装 Apple Command Line Tools（只在自行编译时需要）。
-- 建议在“系统设置 → 辅助功能 → 朗读内容”下载高音质的 `Lili`（中文）和 `Ava`（英语）声音；没有也可以正常使用。
-
-## 从源码编译
-
-在终端进入本项目文件夹后运行：
-
-```bash
+```sh
 zsh build.sh
 ```
 
-生成的应用位于 `build/默写小程序.app`。脚本会根据当前 Mac 的处理器和已安装的 macOS SDK 自动选择编译目标。如果电脑安装了多套 Command Line Tools，可用 `DICTATION_SDK=/完整/SDK/路径 zsh build.sh` 指定 SDK。
+The script builds for the host architecture by default and writes `build/默写小程序.app`. To select a different installed SDK, set `DICTATION_SDK` to its full path when running the script. To run the existing local tests from the same folder:
 
-## 测试
-
-```bash
+```sh
 zsh test.sh
 ```
 
-## 隐私
+## Privacy
 
-本应用不联网，不收集、上传或分析词语内容、使用记录或语音数据。
+Lists and preferences are stored on the Mac. The app uses local speech synthesis and requires no account, network connection, or API key.
 
-## 许可证
+## 中文说明
 
-本项目采用 [MIT License](LICENSE)。
+这是 macOS 上的离线中英文默写工具。粘贴词表后点「开始默写」，按空格跳到下一项，按 R 重读当前项。每项限时 30 秒，15 秒时自动重读并提示。Apple 芯片的 Mac 可下载发布页的 ZIP；也可按上方说明本机编译。iPhone 和 iPad 可用独立的 [简单默](https://github.com/hutianyi/ios-dictation-app) 源码工程。
